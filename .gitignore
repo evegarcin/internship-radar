@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+data/radar.db
+data/radar.db-wal
+data/radar.db-shm
+data/sources/
+logs/
+.DS_Store
+data/uploads/
+data/*.pdf

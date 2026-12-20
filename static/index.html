@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f9f5f7">
+  <meta name="description" content="Radar — live Summer 2027 internship monitoring, posting validation, pay and LLM resume matching.">
+  <title>Radar · Eve's Summer 2027 internships</title>
+  <link rel="icon" href="/favicon.ico" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <defs>
+      <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/><path d="M12 12 18.4 5.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="16.4" cy="8.4" r="1.5" fill="#e0527d"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4.8h11a1 1 0 0 1 1 1v14.1l-6.5-4.2-6.5 4.2V5.8a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+      <symbol id="i-bookmark-filled" viewBox="0 0 24 24"><path d="M6.5 4.8h11a1 1 0 0 1 1 1v14.1l-6.5-4.2-6.5 4.2V5.8a1 1 0 0 1 1-1Z" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8.2 12.2 2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.4 4.4L19 6.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.7-3.6L4 9.2M4 4.5v4.7h4.7M4 13a8 8 0 0 0 14.7 3.6L20 14.8m0 4.7v-4.7h-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.5 3.5c.5 4.7 2.1 6.3 6.8 6.8-4.7.5-6.3 2.1-6.8 6.8-.5-4.7-2.1-6.3-6.8-6.8 4.7-.5 6.3-2.1 6.8-6.8Z" fill="currentColor"/><path d="M18.5 14.5c.25 2.2 1 2.95 3.2 3.2-2.2.25-2.95 1-3.2 3.2-.25-2.2-1-2.95-3.2-3.2 2.2-.25 2.95-1 3.2-3.2Z" fill="currentColor" opacity=".75"/></symbol>
+      <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-5.7 6.5-10.7a6.5 6.5 0 1 0-13 0C5.5 15.3 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10.2" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v4.8l3.1 1.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.8" width="16" height="14.2" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 3.8v3.4M16 3.8v3.4M4 10h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+      <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.8 7.5V5.8a1.8 1.8 0 0 1 1.8-1.8h2.8a1.8 1.8 0 0 1 1.8 1.8v1.7M3.5 12.7c5.4 2.2 11.6 2.2 17 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6.5-6.5L5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6.5 9.2 5.5 5.6 5.5-5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-building" viewBox="0 0 24 24"><path d="M4.5 20V5.5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1V20M15.5 10h3a1 1 0 0 1 1 1v9M3 20h18M8 8.5h2M8 12h2M8 15.5h2M12 8.5h.5M12 12h.5M12 15.5h.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.2 12h17.6M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9s1.2-6.5 3.6-9Z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.2c0 4.4-2.9 7.8-7 9.6-4.1-1.8-7-5.2-7-9.6V6l7-2.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.6 12 2.4 2.4 4.4-4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6.5 3.8h7.2l4.3 4.3v11.1a1 1 0 0 1-1 1h-10.5a1 1 0 0 1-1-1v-14.4a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.5 3.9v4.4h4.4M9 12h6M9 15.5h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4.5 7.5 7.5 5.6 7.5-5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.3 4.5h2.8l1.2 4-2 1.4a12.7 12.7 0 0 0 4.8 4.8l1.4-2 4 1.2v2.8a2 2 0 0 1-2.2 2C10.6 18 6 13.4 5.3 6.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5m7-10 5 5-5 5m-3.2-12-1.6 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v5.3M12 16.3v.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M13.5 5H19v5.5M19 5l-8 8M9.5 6.5H6.8A1.8 1.8 0 0 0 5 8.3v8.9A1.8 1.8 0 0 0 6.8 19h8.9a1.8 1.8 0 0 0 1.8-1.8v-2.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.8 8.5 4.4L12 12.6 3.5 8.2 12 3.8ZM4 12.2l8 4.2 8-4.2M4 16.2l8 4.2 8-4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-graduation" viewBox="0 0 24 24"><path d="m3 9.2 9-4.2 9 4.2-9 4.2-9-4.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6.5 11.1v4.3c2.9 2.4 8.1 2.4 11 0v-4.3M21 9.5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.2 7V4.8h5.6V7M6.8 7l.8 12.2h8.8L17.2 7M10.2 10.5v5.4M13.8 10.5v5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4.5m0 0L7.5 9M12 4.5 16.5 9M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19.5c.5-3.2 2.6-5 5.5-5s5 1.8 5.5 5M16 5.7a3 3 0 0 1 0 5.6M17.5 14.8c1.8.5 2.9 2.1 3.2 4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14m0 0-3.2-3.2M18 8l-3.2 3.2M20 16H6m0 0 3.2 3.2M6 16l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 3.5v17M16.2 7.4c-.8-1.2-2.2-1.9-4.1-1.9-2.4 0-4 1.3-4 3.1 0 4.4 8.4 2.2 8.4 6.6 0 1.9-1.7 3.2-4.3 3.2-2 0-3.6-.8-4.5-2.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app" id="app">
+    <div class="mobile-bar">
+      <button class="icon-btn dark" id="mobileMenuBtn" aria-label="Open navigation"><svg><use href="#i-menu"/></svg></button>
+      <a class="brand brand-mobile" href="#" aria-label="Radar home">
+        <span class="brand-mark"><svg><use href="#i-radar"/></svg></span>
+        <span class="brand-word">radar</span>
+      </a>
+      <button class="avatar avatar-sm" id="mobileProfileBtn" aria-label="View resume profile">DC</button>
+    </div>
+    <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-top">
+        <a class="brand" href="#" id="brandHome" aria-label="Radar home">
+          <span class="brand-mark"><svg><use href="#i-radar"/></svg></span>
+          <span class="brand-word">radar</span>
+        </a>
+        <div class="sidebar-kicker"><span class="kicker-line"></span> Summer 2027 · Internship radar</div>
+      </div>
+
+      <nav class="side-nav" aria-label="Feed views">
+        <button class="nav-item active" data-nav="discover" id="navDiscover">
+          <span class="nav-ico"><svg><use href="#i-compass"/></svg></span>
+          <span class="nav-label">Discover</span>
+          <span class="nav-count" id="navDiscoverCount">—</span>
+        </button>
+        <button class="nav-item" data-nav="saved" id="navSaved">
+          <span class="nav-ico"><svg><use href="#i-bookmark"/></svg></span>
+          <span class="nav-label">Saved</span>
+          <span class="nav-count" id="navSavedCount">0</span>
+        </button>
+        <button class="nav-item" data-nav="applied" id="navApplied">
+          <span class="nav-ico"><svg><use href="#i-check-circle"/></svg></span>
+          <span class="nav-label">Applied</span>
+          <span class="nav-count" id="navAppliedCount">0</span>
+        </button>
+
+        <div class="nav-section-label">Explore by fit</div>
+        <div id="sideCategories" class="side-categories"></div>
+
+        <button class="nav-item nav-visa" data-nav="visa" id="navVisa">
+          <span class="nav-ico"><svg><use href="#i-globe"/></svg></span>
+          <span class="nav-label">Outside Canada</span>
+          <span class="nav-pill" id="navVisaCount">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <button class="add-resume-btn" id="addResumeBtn" aria-label="Upload a resume for personalized recommendations">
+        <span class="add-resume-ico"><svg><use href="#i-plus"/></svg></span>
+        <span class="add-resume-text"><strong>Add a resume</strong><span>Personalized matches for anyone</span></span>
+      </button>
+
+      <button class="live-card" id="openSources" aria-label="View live monitoring status">
+        <span class="live-pulse" id="livePulse"></span>
+        <span class="live-text">
+          <strong id="liveTitle">Live monitoring</strong>
+          <span id="liveSub">Connecting to sources…</span>
+        </span>
+        <span class="live-action" id="liveRefreshIcon" title="Sync status"><svg><use href="#i-refresh"/></svg></span>
+      </button>
+
+      <button class="profile-card" id="openProfile" aria-label="View resume profile and switch candidates">
+        <span class="avatar" id="profileAvatar">DC</span>
+        <span class="profile-text">
+          <strong id="profileName">Demo Candidate</strong>
+          <span id="profileHeadline">BSc Statistics · Demo University</span>
+        </span>
+        <span class="profile-arrow" title="View profile / switch candidate"><svg><use href="#i-swap"/></svg></span>
+      </button>
+    </aside>
+
+    <main class="main" id="main">
+      <div class="sync-bar" id="syncBar" hidden>
+        <div class="sync-bar-track"><span></span></div>
+        <div class="sync-bar-text" id="syncBarText">Syncing…</div>
+      </div>
+
+      <header class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span id="heroEyebrow">Saturday, December 19</span></div>
+          <h1 id="heroTitle">Good evening, Demo. <em>Let's find your summer.</em></h1>
+          <p class="hero-sub" id="heroSub">Radar watches live internship trackers, reads each new Summer 2027 role against your resume, and keeps only the ones that fit — in Canada, or visa-sponsorable abroad.</p>
+          <div class="hero-actions">
+            <button class="btn btn-dark" id="heroRefreshBtn">
+              <svg><use href="#i-refresh"/></svg><span>Refresh feed</span>
+            </button>
+            <button class="btn btn-lime hero-upload-btn" id="heroUploadBtn">
+              <svg><use href="#i-upload"/></svg><span>Upload a resume</span>
+            </button>
+            <button class="btn btn-ghost" id="heroHowBtn">
+              <span class="how-dot"></span><span>How ranking works</span>
+            </button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="radar-disc">
+            <span class="radar-ring r1"></span>
+            <span class="radar-ring r2"></span>
+            <span class="radar-ring r3"></span>
+            <span class="radar-cross h"></span>
+            <span class="radar-cross v"></span>
+            <span class="radar-sweep"></span>
+            <span class="blip b1"></span>
+            <span class="blip b2"></span>
+            <span class="blip b3"></span>
+            <span class="blip b4"></span>
+            <div class="radar-center">
+              <span class="radar-live">LIVE</span>
+              <strong id="radarTopScore">—</strong>
+              <small>top match</small>
+            </div>
+          </div>
+          <div class="float-chip chip-a"><span class="chip-dot lime"></span><span id="chipScored">Scoring roles…</span></div>
+          <div class="float-chip chip-b"><svg><use href="#i-shield-check"/></svg><span>Visa rules applied</span></div>
+        </div>
+      </header>
+
+      <section class="stats-card" aria-label="Feed summary">
+        <div class="stat">
+          <div class="stat-label">Top match</div>
+          <div class="stat-value"><span id="statTop">—</span><small>/100</small></div>
+          <div class="stat-note" id="statTopNote">Checking your best fit…</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Strong fits</div>
+          <div class="stat-value" id="statStrong">—</div>
+          <div class="stat-note">Scored 75 or higher</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">New this week</div>
+          <div class="stat-value" id="statNew">—</div>
+          <div class="stat-note">Posted in the last 7 days</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Live roles</div>
+          <div class="stat-value" id="statLive">—</div>
+          <div class="stat-note" id="statLiveNote">Eligible matches in your feed</div>
+        </div>
+      </section>
+
+      <section class="controls-row" aria-label="Search and sort">
+        <label class="search-box" for="searchInput">
+          <svg><use href="#i-search"/></svg>
+          <input id="searchInput" type="search" placeholder="Search roles, companies, skills, locations…" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </label>
+        <div class="select-wrap" title="Filter by location">
+          <svg><use href="#i-map-pin"/></svg>
+          <select id="locationSelect" aria-label="Filter by location">
+            <option value="all">All locations</option>
+            <option value="Nova Scotia">Nova Scotia</option>
+            <option value="Ontario">Ontario</option>
+            <option value="Quebec">Quebec</option>
+            <option value="British Columbia">British Columbia</option>
+            <option value="Alberta">Alberta</option>
+            <option value="Remote">Remote</option>
+            <option value="outside">Outside Canada</option>
+          </select>
+          <svg class="chev"><use href="#i-chevron-down"/></svg>
+        </div>
+        <div class="select-wrap" title="Sort roles">
+          <svg><use href="#i-sliders"/></svg>
+          <select id="sortSelect" aria-label="Sort roles">
+            <option value="best">Best overall</option>
+            <option value="match">Match score</option>
+            <option value="newest">Newest first</option>
+          </select>
+          <svg class="chev"><use href="#i-chevron-down"/></svg>
+        </div>
+      </section>
+
+      <section class="pill-row" id="pillRow" aria-label="Quick filters"></section>
+
+      <div class="feed-head">
+        <div>
+          <h2 id="feedTitle">Top matches for you</h2>
+          <p id="feedSub">Ranked by match score (82%) and how recently the role was posted (18%).</p>
+        </div>
+        <div class="feed-count" id="resultCount">Loading…</div>
+      </div>
+
+      <div class="active-filters" id="activeFilters" hidden></div>
+
+      <section class="job-list" id="jobList" aria-live="polite">
+        <!-- skeleton cards injected by JS -->
+      </section>
+
+      <section class="empty-state" id="emptyState" hidden>
+        <div class="empty-art"><svg><use href="#i-radar"/></svg></div>
+        <h3 id="emptyTitle">No roles match these filters</h3>
+        <p id="emptyText">Try clearing a filter or searching for a broader term.</p>
+        <div class="empty-progress" id="emptyProgress" hidden>
+          <div class="empty-progress-track"><span id="emptyProgressFill"></span></div>
+          <div class="empty-progress-label" id="emptyProgressLabel"></div>
+        </div>
+        <button class="btn btn-dark" id="emptyReset">Reset filters</button>
+      </section>
+
+      <footer class="page-footer">
+        <span>Radar · Summer 2027 internship radar</span>
+        <span class="footer-dots">·</span>
+        <button class="link-btn" id="footerHow">How it works</button>
+        <span class="footer-dots">·</span>
+        <button class="link-btn" id="footerSources">Sources &amp; sync log</button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Role detail slide-over -->
+  <div class="detail-overlay" id="detailOverlay" hidden>
+    <div class="detail-backdrop" data-close-detail></div>
+    <article class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <header class="detail-topbar">
+        <button class="back-btn" id="detailBack" aria-label="Back to matches">
+          <svg><use href="#i-arrow-left"/></svg><span>Back to matches</span>
+        </button>
+        <span class="detail-topbar-label" id="detailTopLabel">Role details</span>
+        <button class="icon-btn" id="detailClose" aria-label="Close role details"><svg><use href="#i-x"/></svg></button>
+      </header>
+      <div class="detail-scroll" id="detailScroll">
+        <div class="detail-loading" id="detailLoading">
+          <div class="sk sk-title"></div>
+          <div class="sk sk-sub"></div>
+          <div class="detail-grid">
+            <div class="sk sk-posting"></div>
+            <div class="sk sk-aside"></div>
+          </div>
+        </div>
+        <div id="detailContent" hidden></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Resume profile modal -->
+  <div class="modal" id="profileModal" hidden>
+    <div class="modal-backdrop" data-close-modal="profileModal"></div>
+    <div class="modal-sheet profile-sheet" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+      <header class="modal-head">
+        <div>
+          <span class="modal-kicker">Matching profile</span>
+          <h2 id="profileModalTitle">Your resume, as Radar reads it</h2>
+        </div>
+        <button class="icon-btn" data-close-modal="profileModal" aria-label="Close profile"><svg><use href="#i-x"/></svg></button>
+      </header>
+      <div class="modal-body" id="profileBody">
+        <div class="profile-loading"><div class="sk sk-title"></div><div class="sk sk-sub"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sources / sync modal -->
+  <div class="modal" id="sourcesModal" hidden>
+    <div class="modal-backdrop" data-close-modal="sourcesModal"></div>
+    <div class="modal-sheet sources-sheet" role="dialog" aria-modal="true" aria-labelledby="sourcesModalTitle">
+      <header class="modal-head">
+        <div>
+          <span class="modal-kicker">Live monitoring</span>
+          <h2 id="sourcesModalTitle">Sources &amp; sync log</h2>
+        </div>
+        <button class="icon-btn" data-close-modal="sourcesModal" aria-label="Close sources"><svg><use href="#i-x"/></svg></button>
+      </header>
+      <div class="modal-body" id="sourcesBody">
+        <div class="profile-loading"><div class="sk sk-title"></div><div class="sk sk-sub"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resume upload modal -->
+  <div class="modal" id="uploadModal" hidden>
+    <div class="modal-backdrop" data-close-modal="uploadModal"></div>
+    <div class="modal-sheet upload-sheet" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+      <header class="modal-head">
+        <div>
+          <span class="modal-kicker">Personalized recommendations</span>
+          <h2 id="uploadModalTitle">Upload a resume. Get your own matches.</h2>
+        </div>
+        <button class="icon-btn" data-close-modal="uploadModal" aria-label="Close upload"><svg><use href="#i-x"/></svg></button>
+      </header>
+      <div class="modal-body">
+        <form id="uploadForm" novalidate>
+          <div class="upload-grid">
+            <div class="upload-left">
+              <div class="dropzone" id="resumeDrop" tabindex="0" role="button" aria-label="Choose a resume file to upload">
+                <input type="file" id="resumeInput" accept=".pdf,.docx,.txt,.md,application/pdf,text/plain,text/markdown" hidden>
+                <div class="drop-icon"><svg><use href="#i-file-text"/></svg></div>
+                <strong id="dropTitle">Drop your resume here</strong>
+                <p id="dropSub">or <span class="drop-browse">browse files</span> · PDF, DOCX, TXT or MD · max 8 MB</p>
+                <div class="file-pill" id="filePill" hidden>
+                  <span class="file-pill-ico"><svg><use href="#i-file-text"/></svg></span>
+                  <span class="file-pill-text"><strong id="fileName">resume.pdf</strong><small id="fileSize">0 KB</small></span>
+                  <button class="file-remove" id="removeFile" type="button" aria-label="Remove chosen file"><svg><use href="#i-x"/></svg></button>
+                </div>
+              </div>
+              <div class="upload-privacy">
+                <svg><use href="#i-shield-check"/></svg>
+                <span><strong>Local &amp; private.</strong> Your resume file stays on this Mac. Only an LLM-extracted profile summary (plus role metadata) is sent for scoring. You can delete your profile anytime.</span>
+              </div>
+            </div>
+            <div class="upload-right">
+              <label class="field-label" for="candidateName">Name <span>optional — we'll read it from your resume</span></label>
+              <input class="text-input" id="candidateName" name="name" maxlength="80" placeholder="e.g. Alex Chen" autocomplete="off">
+              <label class="field-label" for="roleInterests">What roles are you looking for? <span>optional</span></label>
+              <input class="text-input" id="roleInterests" name="role_interests" maxlength="200" placeholder="e.g. data analytics, software, actuarial, product">
+              <label class="field-label" for="preferredLocations">Preferred locations <span>optional</span></label>
+              <input class="text-input" id="preferredLocations" name="preferred_locations" maxlength="160" placeholder="e.g. Halifax, Toronto, remote, anywhere in Canada">
+              <label class="field-label" for="candidateNotes">Anything else? <span>optional</span></label>
+              <textarea class="text-input" id="candidateNotes" name="notes" rows="2" maxlength="240" placeholder="e.g. 2nd-year CS student, no prior internships, open to startups"></textarea>
+              <div class="upload-term"><svg><use href="#i-calendar"/></svg><span>Matching against live <strong>Summer 2027</strong> roles · Canada + visa-sponsored abroad</span></div>
+              <div class="upload-error" id="uploadError" hidden role="alert"></div>
+              <button class="btn btn-dark upload-submit" id="uploadSubmit" type="submit">
+                <svg><use href="#i-sparkles"/></svg><span>Build my matches</span>
+              </button>
+              <p class="upload-hint">Radar reads your resume, scores ~500 live roles against it in about a minute, and saves the feed to this browser.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- How it works modal -->
+  <div class="modal" id="howModal" hidden>
+    <div class="modal-backdrop" data-close-modal="howModal"></div>
+    <div class="modal-sheet how-sheet" role="dialog" aria-modal="true" aria-labelledby="howModalTitle">
+      <header class="modal-head">
+        <div>
+          <span class="modal-kicker">Under the hood</span>
+          <h2 id="howModalTitle">How Radar ranks your matches</h2>
+        </div>
+        <button class="icon-btn" data-close-modal="howModal" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+      </header>
+      <div class="modal-body">
+        <div class="how-grid">
+          <div class="how-step"><span class="how-num">01</span><h3>It watches, you don't</h3><p>Every 10 minutes Radar pulls fresh Summer 2027 roles from public trackers, LinkedIn's public job search, and outside-Canada candidates from Aplyr. It deduplicates listings, fetches full postings from employer ATS pages, and re-checks that the live posting is still open — roles that return 404/410 or a "no longer accepting applications" page are dropped automatically. Network hiccups stay flagged as unverified rather than guessing.</p></div>
+          <div class="how-step"><span class="how-num">02</span><h3>An LLM reads each role for whoever's resume is active</h3><p>Upload a resume and Radar extracts a grounded profile in seconds, then scores ~500 live roles against that specific background, skills, level and preferences. You get a 0–100 fit score, two concrete strengths, the main gap and a fit category. Calibration is candidate-relative: a CS student's software role and a statistics student's data role are each judged against their own resume, not one fixed template.</p></div>
+          <div class="how-step"><span class="how-num">03</span><h3>Match, momentum and pay</h3><p>The default order is <strong>82% match score + 18% freshness</strong> (freshness falls from 100 today to 0 after 22 days), with a term-length guardrail: −4 when every listed term is 8+ months and −8 when every option is 12+ months. Pay is shown next to every ranking: the real figure from the posting or job board, normalized to a compact form like <em>$24–30/hr</em> or <em>$62K–74K/yr</em> — or <strong>“Pay not disclosed”</strong> when the employer states none. Radar never estimates or invents pay.</p></div>
+          <div class="how-step"><span class="how-num">04</span><h3>Canada first, visas strict</h3><p>Every Canadian role is eligible regardless of sponsorship. Outside Canada, Radar only includes a role when the actual posting explicitly offers visa sponsorship <em>and</em> does not require citizenship or security clearance. A company's past H-1B history is never enough, and U.S.-citizenship roles are always excluded.</p></div>
+        </div>
+        <div class="how-note">
+          <svg><use href="#i-shield-check"/></svg>
+          <p><strong>What stays private:</strong> resumes stay on this Mac; only extracted profile summaries (and posting text for outside-Canada visa checks) go to the LLM provider. Each candidate has their own scores, saved/applied list and resume, and you can remove an uploaded candidate at any time from the profile switcher. Nothing is submitted to employers unless you click through and apply yourself.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
