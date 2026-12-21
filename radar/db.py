@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import sqlite3
+import threading
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from typing import Any, Iterable
@@ -44,11 +45,19 @@ def _loads(value: str | None, default: Any) -> Any:
         return default
 
 
+# SQLite's unix VFS can deadlock when several Python threads open and close the
+# same database file at once (e.g. the validation/hydration worker pools talking
+# to SQLite while Flask request threads are also polling). All access in this
+# single-user local app goes through db(), so serialising it with one re-entrant
+# lock keeps SQLite single-threaded and eliminates that class of hang.
+_DB_LOCK = threading.RLock()
+
+
 def get_conn() -> sqlite3.Connection:
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     con = sqlite3.connect(DB_PATH, timeout=30)
     con.row_factory = sqlite3.Row
-    con.execute("PRAGMA journal_mode=WAL")
+    con.execute("PRAGMA busy_timeout=30000")
     con.execute("PRAGMA synchronous=NORMAL")
     con.execute("PRAGMA foreign_keys=ON")
     return con
@@ -56,15 +65,16 @@ def get_conn() -> sqlite3.Connection:
 
 @contextmanager
 def db():
-    con = get_conn()
-    try:
-        yield con
-        con.commit()
-    except Exception:
-        con.rollback()
-        raise
-    finally:
-        con.close()
+    with _DB_LOCK:
+        con = get_conn()
+        try:
+            yield con
+            con.commit()
+        except Exception:
+            con.rollback()
+            raise
+        finally:
+            con.close()
 
 
 SCHEMA = """
@@ -234,6 +244,7 @@ def _ensure_job_columns(con: sqlite3.Connection) -> None:
 
 def init_db() -> None:
     with db() as con:
+        con.execute("PRAGMA journal_mode=WAL")
         con.executescript(SCHEMA)
         _ensure_job_columns(con)
         _migrate_default_candidate_id(con)
